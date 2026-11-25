@@ -17,19 +17,28 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const items = [
-      MyItem(title: 'Brioche', subtitle: 'Soft homemade bread'),
-      MyItem(title: 'Banana', subtitle: 'Yellow and sweet fruit'),
-      MyItem(title: 'Tomato', subtitle: 'Red and juicy vegetable'),
+      MyItem(
+        title: 'Very Long Item Title That Exceeds Available Horizontal Space Inside A Row Without Expanded',
+        subtitle: 'Item 1',
+      ),
+      MyItem(
+        title: 'Second Long Item Title Designed Specifically To Trigger A Row Overflow Error In Flutter',
+        subtitle: 'Item 2',
+      ),
+      MyItem(
+        title: 'Third Long Item Title That Will Also Overflow Until Wrapped With An Expanded Widget',
+        subtitle: 'Item 3',
+      ),
     ];
 
     return MaterialApp(
-      title: 'My List App',
+      title: 'Overflow Demo',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
       ),
       home: Scaffold(
         appBar: AppBar(
-          title: const Text('My Items'),
+          title: const Text('Task 7 — Overflow Fix'),
         ),
         body: ListView.builder(
           itemCount: items.length,
@@ -37,10 +46,18 @@ class MyApp extends StatelessWidget {
             final item = items[index];
             return Card(
               margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: ListTile(
-                leading: CircleAvatar(child: Text('${index + 1}')),
-                title: Text(item.title),
-                subtitle: Text(item.subtitle),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  children: [
+                    CircleAvatar(child: Text('${index + 1}')),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(item.title),
+                    ),
+                    const Icon(Icons.chevron_right),
+                  ],
+                ),
               ),
             );
           },
